@@ -1,0 +1,232 @@
+1. File System Navigation Commands
+pwd
+Print Working Directory
+Shows your current location in the file system.
+pwd
+Example output:
+/home/siddharth
+________________________________________
+ls
+List files and directories
+ls
+Shows contents of the current folder.
+Common options
+ls -l
+Shows detailed list:
+•	Permissions
+•	Owner
+•	Size
+•	Date
+ls -a
+Shows hidden files (files starting with .)
+ls -la
+Detailed + hidden files.
+________________________________________
+cd
+Change directory
+cd foldername
+Moves into a directory.
+Examples:
+Go to home:
+cd ~
+Go to root:
+cd /
+Go back one level:
+cd ..
+________________________________________
+2. File and Directory Management
+touch
+Create an empty file
+touch file1.txt
+If the file exists, it updates the timestamp.
+________________________________________
+mkdir
+Make directory (create folder)
+mkdir myfolder
+Create nested folders:
+mkdir -p project/src
+________________________________________
+cp
+Copy files or directories
+Copy file:
+cp file1.txt copy.txt
+Copy folder:
+cp -r folder1 folder2
+________________________________________
+mv
+Move or rename files
+Rename:
+mv old.txt new.txt
+Move to another folder:
+mv file.txt /home/user/Documents/
+________________________________________
+rm
+Remove files or directories
+Delete file:
+rm file.txt
+Delete folder:
+rm -r foldername
+Force delete:
+rm -rf foldername
+⚠ Dangerous command. Deletes permanently.
+________________________________________
+3. User and Group Management
+whoami
+Shows the current logged-in user.
+whoami
+Output:
+siddharth
+________________________________________
+adduser
+Creates a new user.
+sudo adduser devuser
+•	Prompts for password
+•	Creates home directory
+•	Sets default settings
+________________________________________
+su
+Switch user.
+su - devuser
+Switches to devuser account.
+Return:
+exit
+________________________________________
+groupadd
+Create a new group.
+sudo groupadd developers
+________________________________________
+usermod
+Modify user account.
+Add user to a group:
+sudo usermod -aG developers devuser
+Meaning:
+•	-a = append
+•	-G = group
+________________________________________
+groups
+Shows groups of a user.
+groups devuser
+________________________________________
+4. File Permissions and Ownership
+ls -l permission example
+-rw-r--r-- 1 user user 0 Feb 7 file1.txt
+Breakdown:
+-        → file type
+rw-      → owner permissions
+r--      → group permissions
+r--      → others permissions
+Permission meaning:
+Symbol	Meaning
+r	read
+w	write
+x	execute
+________________________________________
+chmod
+Change file permissions
+Give execute permission:
+chmod +x file1.txt
+Set exact permissions:
+chmod 755 file1.txt
+Meaning of 755:
+7 = rwx (owner)
+5 = r-x (group)
+5 = r-x (others)
+________________________________________
+chown
+Change file owner
+Change owner:
+sudo chown devuser file1.txt
+Change owner and group:
+sudo chown devuser:developers file1.txt
+________________________________________
+5. Package Management (Ubuntu/Debian)
+apt update
+Updates the package list from repositories.
+sudo apt update
+________________________________________
+apt upgrade
+Upgrades installed packages.
+sudo apt upgrade
+________________________________________
+apt install
+Install a package.
+sudo apt install tree
+________________________________________
+apt remove
+Remove a package.
+sudo apt remove tree
+________________________________________
+6. Disk Usage Commands
+df -h
+Shows disk space usage.
+df -h
+Example output:
+Filesystem  Size  Used Avail Use%
+/dev/sda1    50G   20G   28G  42%
+•	-h = human readable
+________________________________________
+du
+Shows disk usage of files/folders.
+du -h
+Check specific folder:
+du -sh Documents
+Meaning:
+•	-s = summary
+•	-h = human readable
+________________________________________
+Find largest files
+du -ah /home | sort -rh | head -10
+Breakdown:
+•	du -ah → all files with size
+•	sort -rh → sort by size
+•	head -10 → top 10 results
+________________________________________
+7. System Monitoring Commands
+ps aux
+Shows running processes.
+ps aux
+Columns include:
+•	USER
+•	PID (process ID)
+•	CPU usage
+•	Memory usage
+________________________________________
+top
+Real-time process monitor.
+top
+Shows:
+•	CPU usage
+•	Memory usage
+•	Running processes
+Exit:
+q
+________________________________________
+free -h
+Shows memory usage.
+free -h
+Example:
+              total   used   free
+Mem:           8GB    3GB    5GB
+________________________________________
+Quick Summary Table
+Command	Purpose
+pwd	Show current directory
+ls	List files
+cd	Change directory
+touch	Create file
+mkdir	Create folder
+cp	Copy files
+mv	Move/rename files
+rm	Delete files
+whoami	Current user
+adduser	Create user
+groupadd	Create group
+chmod	Change permissions
+chown	Change owner
+apt install	Install package
+df -h	Disk space
+du -sh	Folder size
+ps aux	Processes
+top	Live system monitor
+free -h	Memory usage
+
