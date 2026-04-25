@@ -1,0 +1,233 @@
+Linux System & Networking Commands – Practical Tutorial
+________________________________________
+1. Disk Space Management
+Linux provides tools to check and manage storage usage.
+________________________________________
+1.1 df – Disk Free
+Shows available and used disk space on mounted filesystems.
+Basic command
+df
+Output example
+Filesystem     1K-blocks    Used Available Use% Mounted on
+/dev/sda1       20511356 5123456  14387800  27% /
+Human-readable format
+df -h
+Shows sizes in MB/GB instead of blocks.
+Check specific directory
+df -h /home
+Real-world use
+•	Check if server disk is full.
+•	Monitor storage before deployment.
+________________________________________
+1.2 du – Disk Usage
+Shows space used by files and directories.
+Check current directory size
+du -h
+Show only total size
+du -sh
+Check specific folder
+du -sh /var/log
+Find largest directories
+du -h --max-depth=1 | sort -hr
+________________________________________
+1.3 Clearing Disk Space
+Clean package cache (Ubuntu/Debian)
+sudo apt clean
+Remove unused packages
+sudo apt autoremove
+Delete old logs
+sudo rm -rf /var/log/*.gz
+Find large files
+find / -type f -size +500M
+________________________________________
+2. Cron Jobs & Background Processes
+2.1 What is a Cron Job?
+A scheduled task that runs automatically.
+Examples:
+•	Daily backups
+•	Log cleanup
+•	Database scripts
+________________________________________
+2.2 Editing cron jobs
+crontab -e
+Cron format
+* * * * * command
+│ │ │ │ │
+│ │ │ │ └── Day of week (0–7)
+│ │ │ └──── Month (1–12)
+│ │ └────── Day of month (1–31)
+│ └──────── Hour (0–23)
+└────────── Minute (0–59)
+Example: Run script every day at 2 AM
+0 2 * * * /home/user/backup.sh
+________________________________________
+2.3 Background Processes
+Run command in background
+sleep 60 &
+View background jobs
+jobs
+Bring job to foreground
+fg
+________________________________________
+3. Debugging Scenarios (CPU & Memory)
+3.1 Checking CPU Usage
+Using top
+top
+Shows:
+•	CPU usage
+•	Memory usage
+•	Running processes
+________________________________________
+3.2 Checking Memory Usage
+free -h
+Example output:
+Mem: 7.7G total, 3.2G used, 4.5G free
+________________________________________
+3.3 DevOps Scenario
+Example: Java application is slow.
+Steps:
+1.	Check CPU
+2.	top
+3.	Find process
+4.	ps aux | grep java
+5.	Check memory
+6.	free -h
+7.	Restart service if needed
+8.	sudo systemctl restart app
+________________________________________
+4. Managing Processes in Linux
+________________________________________
+4.1 ps – Process Status
+Shows running processes.
+Basic
+ps
+Detailed list
+ps aux
+________________________________________
+4.2 top – Real-time Process Monitor
+top
+Press:
+•	q → quit
+•	k → kill process
+________________________________________
+4.3 htop – Improved top (if installed)
+htop
+Install:
+sudo apt install htop
+Features:
+•	Colored interface
+•	Easy process killing
+________________________________________
+4.4 nice – Start Process with Priority
+Lower value = higher priority.
+nice -n 10 ./script.sh
+________________________________________
+4.5 renice – Change Priority of Running Process
+renice 5 -p 1234
+________________________________________
+4.6 kill – Terminate Process
+Graceful kill
+kill 1234
+Force kill
+kill -9 1234
+________________________________________
+5. Networking Tools in Linux
+________________________________________
+5.1 ip / ifconfig – Network Interfaces
+Show IP address
+ip addr
+Old command:
+ifconfig
+________________________________________
+5.2 ping – Test Connectivity
+ping google.com
+Stop with:
+Ctrl + C
+________________________________________
+5.3 netstat / ss – Check Open Ports
+Using netstat
+netstat -tuln
+Modern replacement
+ss -tuln
+________________________________________
+5.4 traceroute – Path to Destination
+traceroute google.com
+Shows route packets take.
+________________________________________
+5.5 nslookup – DNS Lookup
+nslookup google.com
+Shows IP of domain.
+________________________________________
+6. Linux Firewall Basics
+________________________________________
+6.1 iptables (Traditional Firewall)
+View rules
+sudo iptables -L
+Allow port 80
+sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT
+Block port
+sudo iptables -A INPUT -p tcp --dport 23 -j DROP
+________________________________________
+6.2 firewalld (Modern Firewall)
+Check status
+sudo systemctl status firewalld
+Allow port 80
+sudo firewall-cmd --add-port=80/tcp --permanent
+sudo firewall-cmd --reload
+________________________________________
+7. Monitoring Network Traffic
+________________________________________
+7.1 tcpdump – Packet Capture
+Used for deep network troubleshooting.
+Capture packets
+sudo tcpdump
+Capture on specific interface
+sudo tcpdump -i eth0
+Capture HTTP traffic
+sudo tcpdump port 80
+________________________________________
+7.2 iftop – Real-time Bandwidth Monitor
+Install:
+sudo apt install iftop
+Run:
+sudo iftop
+Shows:
+•	Upload/download speeds
+•	Top bandwidth consumers
+________________________________________
+7.3 nload – Simple Bandwidth Viewer
+Install:
+sudo apt install nload
+Run:
+nload
+Shows:
+•	Incoming traffic
+•	Outgoing traffic
+________________________________________
+Real DevOps Troubleshooting Scenario
+Scenario: Website is slow
+Step 1: Check CPU
+top
+Step 2: Check memory
+free -h
+Step 3: Check disk
+df -h
+Step 4: Check network connections
+ss -tuln
+Step 5: Check bandwidth
+iftop
+________________________________________
+Quick Command Cheat Sheet
+Category	Command	Purpose
+Disk	df -h	Disk free space
+Disk	du -sh	Folder size
+Processes	ps aux	Process list
+Processes	top	Live CPU monitor
+Processes	kill	Stop process
+Network	ip addr	Show IP
+Network	ping	Connectivity
+Network	ss -tuln	Open ports
+Firewall	iptables	Firewall rules
+Traffic	tcpdump	Packet capture
+Traffic	iftop	Bandwidth monitor
+
